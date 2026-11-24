@@ -23,9 +23,31 @@ namespace CMP307Assignment
 
         private void AddingSoftware_Load(object sender, EventArgs e)
         {
-           RetrievingSystemInfo();
+            RetrievingSystemInfo();
+        }
+        private void RetrievingSystemInfo()
+        {
+
+            //getting the manufacturer and model
+            //Using same method as retrieving the information from the system in adding an asset. Except changing to Win32_OperatingSystem due to the different functionality. 
+            using (ManagementObjectSearcher Searcher = new ManagementObjectSearcher("SELECT Caption, Version, Manufacturer FROM Win32_OperatingSystem"))
+
+            {
+                //this section reads the hardware details from the system it is running on 
+                foreach (ManagementObject computer in Searcher.Get())
+                {
+                    OperatingSystemName.Text = Convert.ToString(computer["Caption"]);
+
+                    OperatingSystemManufacturer.Text = Convert.ToString(computer["Manufacturer"]);
+
+                    OperatingSystemVersion.Text = Convert.ToString(computer["Version"]);
+
+                    break;
+                }
+            }
         }
 
+        //Home button
         private void exitbutton_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -35,19 +57,8 @@ namespace CMP307Assignment
         {
             string connectionString = @"Server = tolmount.abertay.ac.uk; Database = mssql2403393; User Id = mssql2403393; Password = gKL5hCw3Gs; Encrypt = True; TrustServerCertificate = True;";
 
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    connection.Open();
-                }
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Connection to database has failed - " + ex.Message);
-            }
-            //this is ensuring that the data which has been entered into the boxes is stored into the database correctly
-            string query = @"INSERT INTO ATS.SOFTWARE (OSName, OSVersion, OSManufacturer) OUTPUT INSERTED.AssetID VALUES (@OperatingSystemName, @OperatingSystemVersion, @OperatingSystemManufacturer)";
+            //this is ensuring that the data which has been entered into the boxes is stored into the database correctly -- using same previous method just changing the parameter names.
+            string query = @"INSERT INTO ATS.SOFTWARE (OSName, OSVersion, OSManufacturer) OUTPUT INSERTED.SoftwareID VALUES (@OSName, @OSVersion, @OSManufacturer)";
 
             try
             {
@@ -76,31 +87,6 @@ namespace CMP307Assignment
 
             {
                 MessageBox.Show("There was an error saving the asset - " + ex.Message);
-            }
-        }
-
-        private void RetrievingSystemInfo()
-        {
-
-            //getting the system name from the machine
-            //OperatingSystemName.Text = Environment.OSName;
-
-            //getting the manufacturer and model
-            //Used the same method as taught in CMP201
-            using (ManagementObjectSearcher Searcher = new ManagementObjectSearcher("SELECT OSName, Version, OSManufacturer FROM Win32_ComputerSystem"))
-
-            {
-                //this section reads the hardware details from the system it is running on 
-                foreach (ManagementObject computer in Searcher.Get())
-                {
-                    OperatingSystemName.Text = Convert.ToString(computer["OSName"]);
-
-                    OperatingSystemManufacturer.Text = Convert.ToString(computer["OSManufacturer"]);
-
-                    OperatingSystemVersion.Text = Convert.ToString(computer["Version"]);
-
-                    break;
-                }
             }
         }
     }

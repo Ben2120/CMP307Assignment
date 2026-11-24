@@ -132,6 +132,7 @@
             // 
             OperatingSystemVersion.Location = new Point(12, 353);
             OperatingSystemVersion.Name = "OperatingSystemVersion";
+            OperatingSystemVersion.ReadOnly = true;
             OperatingSystemVersion.Size = new Size(258, 23);
             OperatingSystemVersion.TabIndex = 29;
             // 
@@ -149,6 +150,7 @@
             // 
             OperatingSystemManufacturer.Location = new Point(12, 440);
             OperatingSystemManufacturer.Name = "OperatingSystemManufacturer";
+            OperatingSystemManufacturer.ReadOnly = true;
             OperatingSystemManufacturer.Size = new Size(258, 23);
             OperatingSystemManufacturer.TabIndex = 31;
             // 
