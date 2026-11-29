@@ -104,7 +104,7 @@
             // editsoftware
             // 
             editsoftware.Font = new Font("Sitka Display", 15.7499981F, FontStyle.Bold);
-            editsoftware.Location = new Point(486, 465);
+            editsoftware.Location = new Point(12, 499);
             editsoftware.Name = "editsoftware";
             editsoftware.Padding = new Padding(10);
             editsoftware.Size = new Size(162, 99);
@@ -116,9 +116,9 @@
             // 
             SoftwareInfo.FormattingEnabled = true;
             SoftwareInfo.ItemHeight = 15;
-            SoftwareInfo.Location = new Point(12, 290);
+            SoftwareInfo.Location = new Point(12, 260);
             SoftwareInfo.Name = "SoftwareInfo";
-            SoftwareInfo.Size = new Size(422, 274);
+            SoftwareInfo.Size = new Size(773, 214);
             SoftwareInfo.TabIndex = 26;
             // 
             // searchsoftware

@@ -77,7 +77,7 @@ namespace CMP307Assignment
 
                 foreach (DataRow row in softwareresults.Rows)
                 {
-                    SoftwareInfo.Items.Add("Software ID: " + row["SoftwareID"] + ", Operating System: " + row["OSName"]);
+                    SoftwareInfo.Items.Add("Software ID: " + row["SoftwareID"] + ", OS: " + row["OSName"] + ", OS Version: " + row["OSVersion"] + ", OS Manufacturer:" + row["OSManufacturer"]);
                 }
 
                 MessageBox.Show("Please ensure you have selected the software you want to view.");
@@ -120,12 +120,12 @@ namespace CMP307Assignment
         {
             if (selectedSoftwareID == null)
             {
-                MessageBox.Show("Please select a software record first.");
+                MessageBox.Show("Please ensure that you have selected software data which you would like to delete first.");
                 return;
             }
 
             //Ensures the user has to confirm the deletion to prevent a mistake. 
-            DialogResult result = MessageBox.Show("Are you sure you want to delete this software record?", "Confirm Software Deletion",
+            DialogResult result = MessageBox.Show("Please confirm that you are sure you want to delete this record.", "Confirm Software Deletion",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Warning);
 
@@ -150,7 +150,7 @@ namespace CMP307Assignment
 
                         if (rowsAffected > 0)
                         {
-                            MessageBox.Show("Software has been deleted successfully.");
+                            MessageBox.Show("This software has been deleted.");
 
                             SoftwareInfo.Items.Clear();
                             OSname.Clear();
@@ -158,10 +158,10 @@ namespace CMP307Assignment
                             softwareresults.Clear();
                             selectedSoftwareID = null;
                         }
+
                         else
                         {
-                            MessageBox.Show(
-                                "The software record could not be found.");
+                            MessageBox.Show("The software data that you searched for could not be found.");
                         }
                     }
                 }
@@ -169,7 +169,7 @@ namespace CMP307Assignment
             catch (SqlException ex)
             {
                 MessageBox.Show(
-                    "Database error: " + ex.Message);
+                    "There was a database error - " + ex.Message);
             }
         }
 
@@ -178,7 +178,7 @@ namespace CMP307Assignment
         {
             if (selectedSoftwareID == null)
             {
-                MessageBox.Show("Please select a software record first.");
+                MessageBox.Show("Please ensure you have selected software data first.");
                 return;
             }
 
