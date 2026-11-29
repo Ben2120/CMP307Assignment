@@ -37,7 +37,7 @@
             editsoftware = new Button();
             SoftwareInfo = new ListBox();
             searchsoftware = new Button();
-            assetName = new TextBox();
+            OSname = new TextBox();
             label1 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -131,13 +131,14 @@
             searchsoftware.TabIndex = 25;
             searchsoftware.Text = "Search";
             searchsoftware.UseVisualStyleBackColor = true;
+            searchsoftware.Click += searchsoftware_Click;
             // 
-            // assetName
+            // OSname
             // 
-            assetName.Location = new Point(12, 195);
-            assetName.Name = "assetName";
-            assetName.Size = new Size(310, 23);
-            assetName.TabIndex = 24;
+            OSname.Location = new Point(12, 195);
+            OSname.Name = "OSname";
+            OSname.Size = new Size(310, 23);
+            OSname.TabIndex = 24;
             // 
             // label1
             // 
@@ -159,7 +160,7 @@
             Controls.Add(editsoftware);
             Controls.Add(SoftwareInfo);
             Controls.Add(searchsoftware);
-            Controls.Add(assetName);
+            Controls.Add(OSname);
             Controls.Add(label1);
             Controls.Add(panel1);
             Name = "ViewSoftware";
@@ -181,7 +182,7 @@
         private Button editsoftware;
         private ListBox SoftwareInfo;
         private Button searchsoftware;
-        private TextBox assetName;
+        private TextBox OSname;
         private Label label1;
     }
 }

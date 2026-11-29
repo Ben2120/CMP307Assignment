@@ -1,4 +1,5 @@
-﻿using System;
+﻿//all libraries required for programme
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,19 +8,190 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
+using System.Linq.Expressions;
 
 namespace CMP307Assignment
 {
     public partial class ViewSoftware : Form
     {
+        string connectionString = @"Server = tolmount.abertay.ac.uk; Database = mssql2403393; User Id = mssql2403393; Password = gKL5hCw3Gs; Encrypt = True; TrustServerCertificate = True;";
+
+        private int? selectedSoftwareID = null;
+
+        private DataTable softwareresults = new DataTable();
+
         public ViewSoftware()
         {
             InitializeComponent();
         }
 
+        //this is for the home page
         private void Exit_Click(object sender, EventArgs e)
         {
             this.Close();
         }
+
+        //this is for searching for the software
+        private void searchsoftware_Click(object sender, EventArgs e)
+        {
+            SoftwareInfo.Items.Clear();
+            selectedSoftwareID = null;
+
+            string searchingOS = OSname.Text.Trim();
+
+            if (string.IsNullOrEmpty(searchingOS))
+            {
+                MessageBox.Show("Please make sure you have searched for an operating system name.");
+                return;
+            }
+
+            string query = @"SELECT * FROM ATS.SOFTWARE WHERE OSName LIKE @OSname";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+
+                {
+                    connection.Open();
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.Add("@OSName", SqlDbType.NVarChar, 200).Value = "%" + searchingOS + "%";
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+
+                        {
+                            softwareresults = new DataTable();
+
+                            adapter.Fill(softwareresults);
+                        }
+                    }
+                }
+
+                if (softwareresults.Rows.Count == 0)
+                {
+                    MessageBox.Show("Please try and search for a valid operating system.");
+                    return;
+                }
+
+                foreach (DataRow row in softwareresults.Rows)
+                {
+                    SoftwareInfo.Items.Add("Software ID: " + row["SoftwareID"] + ", Operating System: " + row["OSName"]);
+                }
+
+                MessageBox.Show("Please ensure you have selected the software you want to view.");
+            }
+
+            catch (SqlException ex)
+            {
+                MessageBox.Show("There was a database error - " + ex.Message);
+            }
+        }
+
+        //This ensures that the software data which is searched for is displayed accordingly. 
+        private void SoftwareInfo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int index = SoftwareInfo.SelectedIndex;
+
+            if (index < 0 || index >= softwareresults.Rows.Count)
+            {
+                return;
+            }
+
+            DataRow row = softwareresults.Rows[index];
+
+            selectedSoftwareID = Convert.ToInt32(row["SoftwareID"]);
+
+            string details = "";
+
+            foreach (DataColumn column in softwareresults.Columns)
+            {
+                string value = row.IsNull(column) ? "Not provided" : row[column].ToString();
+
+                details += column.ColumnName + ": " + value + Environment.NewLine;
+            }
+
+            MessageBox.Show(details, "Software Information");
+        }
+
+        //This ensures that after the software data has been searched for, the delete button works correctly. 
+        private void DeleteSoftware_Click(object sender, EventArgs e)
+        {
+            if (selectedSoftwareID == null)
+            {
+                MessageBox.Show("Please select a software record first.");
+                return;
+            }
+
+            //Ensures the user has to confirm the deletion to prevent a mistake. 
+            DialogResult result = MessageBox.Show("Are you sure you want to delete this software record?", "Confirm Software Deletion",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+            string query = @"DELETE FROM ATS.SOFTWARE WHERE SoftwareID = @SoftwareID";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.Add("@SoftwareID", SqlDbType.Int).Value = selectedSoftwareID.Value;
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Software has been deleted successfully.");
+
+                            SoftwareInfo.Items.Clear();
+                            OSname.Clear();
+
+                            softwareresults.Clear();
+                            selectedSoftwareID = null;
+                        }
+                        else
+                        {
+                            MessageBox.Show(
+                                "The software record could not be found.");
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(
+                    "Database error: " + ex.Message);
+            }
+        }
+
+        //This ensures that the page for editing software loads the correct data which has just been searched for. 
+        private void Edit_Click(object sender, EventArgs e)
+        {
+            if (selectedSoftwareID == null)
+            {
+                MessageBox.Show("Please select a software record first.");
+                return;
+            }
+
+            EditSoftware editingSoftware = new EditSoftware(selectedSoftwareID.Value);
+
+            editingSoftware.ShowDialog();
+
+            SoftwareInfo.Items.Clear();
+            OSname.Clear();
+
+            softwareresults.Clear();
+            selectedSoftwareID = null;
+        }
     }
 }
+
