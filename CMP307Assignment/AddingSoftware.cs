@@ -59,7 +59,7 @@ namespace CMP307Assignment
             string connectionString = @"Server = tolmount.abertay.ac.uk; Database = mssql2403393; User Id = mssql2403393; Password = gKL5hCw3Gs; Encrypt = True; TrustServerCertificate = True;";
 
             //this is ensuring that the data which has been entered into the boxes is stored into the database correctly -- using same previous method just changing the parameter names.
-            string query = @"INSERT INTO ATS.SOFTWARE (OSName, OSVersion, OSManufacturer) OUTPUT INSERTED.SoftwareID VALUES (@OSName, @OSVersion, @OSManufacturer)";
+            string query = @"INSERT INTO ATS.SOFTWARE (OSName, OSVersion, OSManufacturer, dateadded) OUTPUT INSERTED.SoftwareID VALUES (@OSName, @OSVersion, @OSManufacturer, @DateAdded)";
 
             try
             {
@@ -71,6 +71,7 @@ namespace CMP307Assignment
                         command.Parameters.AddWithValue("@OSName", OperatingSystemName.Text);
                         command.Parameters.AddWithValue("@OSVersion", OperatingSystemVersion.Text);
                         command.Parameters.AddWithValue("@OSManufacturer", OperatingSystemManufacturer.Text);
+                        command.Parameters.Add("@DateAdded", SqlDbType.Date).Value = dateadded.Value.Date;
 
                         connection.Open();
 

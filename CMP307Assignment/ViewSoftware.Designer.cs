@@ -100,6 +100,7 @@
             DeleteSoftware.TabIndex = 28;
             DeleteSoftware.Text = "Delete Software";
             DeleteSoftware.UseVisualStyleBackColor = true;
+            DeleteSoftware.Click += DeleteSoftware_Click_1;
             // 
             // editsoftware
             // 
@@ -111,6 +112,7 @@
             editsoftware.TabIndex = 27;
             editsoftware.Text = "Edit";
             editsoftware.UseVisualStyleBackColor = true;
+            editsoftware.Click += editsoftware_Click;
             // 
             // SoftwareInfo
             // 
@@ -120,6 +122,7 @@
             SoftwareInfo.Name = "SoftwareInfo";
             SoftwareInfo.Size = new Size(773, 214);
             SoftwareInfo.TabIndex = 26;
+            SoftwareInfo.SelectedIndexChanged += SoftwareInfo_SelectedIndexChanged;
             // 
             // searchsoftware
             // 

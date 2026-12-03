@@ -91,13 +91,11 @@ namespace CMP307Assignment
             //Ensures that there will be no blank fields in the database table.
             if (string.IsNullOrWhiteSpace(OperatingSystemName.Text) || string.IsNullOrWhiteSpace(OperatingSystemVersion.Text) || string.IsNullOrWhiteSpace(OperatingSystemManufacturer.Text))
             {
-                MessageBox.Show("Please ensure all software data has been entered correctly.");
+                MessageBox.Show("Please ensure all software asset data has been entered correctly.");
                 return;
             }
 
-            DialogResult result = MessageBox.Show("Please confirm if you would like these changes to be saved.", "Confirm the software data update.",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            DialogResult result = MessageBox.Show("Please confirm if you would like these changes to be saved.", "Confirm the software asset data update.", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result != DialogResult.Yes)
             {
@@ -125,13 +123,13 @@ namespace CMP307Assignment
 
                         if (rowsaffected > 0)
                         {
-                            MessageBox.Show("The software data has been updated correctly.");
+                            MessageBox.Show("The software asset data has been updated correctly.");
 
                             this.Close();
                         }
                         else
                         {
-                            MessageBox.Show("The software data could not be updated due to an error.");
+                            MessageBox.Show("The software asset data could not be updated due to an error.");
                         }
                     }
                 }

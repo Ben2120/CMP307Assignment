@@ -77,10 +77,8 @@ namespace CMP307Assignment
 
                 foreach (DataRow row in softwareresults.Rows)
                 {
-                    SoftwareInfo.Items.Add("Software ID: " + row["SoftwareID"] + ", OS: " + row["OSName"] + ", OS Version: " + row["OSVersion"] + ", OS Manufacturer:" + row["OSManufacturer"]);
+                    SoftwareInfo.Items.Add("Software ID: " + row["SoftwareID"] + ", OS: " + row["OSName"] + ", OS Version: " + row["OSVersion"] + ", OS Manufacturer:" + row["OSManufacturer"] + ", Date Added:" + row["DateAdded"]);
                 }
-
-                MessageBox.Show("Please ensure you have selected the software you want to view.");
             }
 
             catch (SqlException ex)
@@ -115,8 +113,48 @@ namespace CMP307Assignment
             MessageBox.Show(details, "Software Information");
         }
 
+        //This ensures that the page for editing software loads the correct data which has just been searched for. 
+        private void Edit_Click(object sender, EventArgs e)
+        {
+            if (selectedSoftwareID == null)
+            {
+                MessageBox.Show("Please ensure you have selected software data first.");
+                return;
+            }
+
+            EditSoftware editingSoftware = new EditSoftware(selectedSoftwareID.Value);
+
+            editingSoftware.ShowDialog();
+
+            SoftwareInfo.Items.Clear();
+            OSname.Clear();
+
+            softwareresults.Clear();
+            selectedSoftwareID = null;
+        }
+
+        //This ensures that the edit button functions correctly and sends the data from the search interface - information box and then displays it in the edit software interface.
+        private void editsoftware_Click(object sender, EventArgs e)
+        {
+            if (selectedSoftwareID == null)
+            {
+                MessageBox.Show("Please ensure you have selected the software asset which you want to delete.");
+                return;
+            }
+
+            EditSoftware editingSoftware = new EditSoftware(selectedSoftwareID.Value);
+
+            editingSoftware.ShowDialog();
+
+            SoftwareInfo.Items.Clear();
+            OSname.Clear();
+
+            softwareresults.Clear();
+            selectedSoftwareID = null;
+        }
+
         //This ensures that after the software data has been searched for, the delete button works correctly. 
-        private void DeleteSoftware_Click(object sender, EventArgs e)
+        private void DeleteSoftware_Click_1(object sender, EventArgs e)
         {
             if (selectedSoftwareID == null)
             {
@@ -171,26 +209,6 @@ namespace CMP307Assignment
                 MessageBox.Show(
                     "There was a database error - " + ex.Message);
             }
-        }
-
-        //This ensures that the page for editing software loads the correct data which has just been searched for. 
-        private void Edit_Click(object sender, EventArgs e)
-        {
-            if (selectedSoftwareID == null)
-            {
-                MessageBox.Show("Please ensure you have selected software data first.");
-                return;
-            }
-
-            EditSoftware editingSoftware = new EditSoftware(selectedSoftwareID.Value);
-
-            editingSoftware.ShowDialog();
-
-            SoftwareInfo.Items.Clear();
-            OSname.Clear();
-
-            softwareresults.Clear();
-            selectedSoftwareID = null;
         }
     }
 }
