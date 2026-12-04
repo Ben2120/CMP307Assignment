@@ -105,6 +105,7 @@
             savebutton.TabIndex = 64;
             savebutton.Text = "Save Software";
             savebutton.UseVisualStyleBackColor = true;
+            savebutton.Click += savebutton_Click;
             // 
             // dateadded
             // 

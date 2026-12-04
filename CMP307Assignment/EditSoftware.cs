@@ -52,7 +52,7 @@ namespace CMP307Assignment
                             if (reader.Read())
                             {
                                 softwareID.Text = reader["SoftwareID"].ToString();
-                                
+
                                 OperatingSystemName.Text = reader["OSName"].ToString();
 
                                 OperatingSystemVersion.Text = reader["OSVersion"].ToString();
@@ -85,8 +85,14 @@ namespace CMP307Assignment
             }
         }
 
+        //This is for the exit button
+        private void exitbutton_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
         //Updates the software data which was previously in the database with the new data which has been altered by the user.
-        private void SaveSoftware_Click(object sender, EventArgs e)
+        private void savebutton_Click(object sender, EventArgs e)
         {
             //Ensures that there will be no blank fields in the database table.
             if (string.IsNullOrWhiteSpace(OperatingSystemName.Text) || string.IsNullOrWhiteSpace(OperatingSystemVersion.Text) || string.IsNullOrWhiteSpace(OperatingSystemManufacturer.Text))
@@ -138,12 +144,6 @@ namespace CMP307Assignment
             {
                 MessageBox.Show("There was a database error - " + ex.Message);
             }
-        }
-
-        //This is for the exit button
-        private void exitbutton_Click(object sender, EventArgs e)
-        {
-            this.Close();
         }
     }
 }
