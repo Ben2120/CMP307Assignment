@@ -45,7 +45,7 @@
             button1 = new Button();
             button2 = new Button();
             EditEmployee = new Button();
-            password = new TextBox();
+            employeepassword = new TextBox();
             label6 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -209,14 +209,15 @@
             EditEmployee.UseVisualStyleBackColor = true;
             EditEmployee.Click += EditEmployee_Click;
             // 
-            // password
+            // employeepassword
             // 
-            password.Location = new Point(12, 372);
-            password.Name = "password";
-            password.Size = new Size(258, 23);
-            password.TabIndex = 24;
-            password.UseSystemPasswordChar = true;
-            password.TextChanged += password_TextChanged;
+            employeepassword.Location = new Point(12, 372);
+            employeepassword.MaxLength = 64;
+            employeepassword.Name = "employeepassword";
+            employeepassword.Size = new Size(258, 23);
+            employeepassword.TabIndex = 24;
+            employeepassword.UseSystemPasswordChar = true;
+            employeepassword.TextChanged += password_TextChanged;
             // 
             // label6
             // 
@@ -233,7 +234,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1134, 612);
-            Controls.Add(password);
+            Controls.Add(employeepassword);
             Controls.Add(label6);
             Controls.Add(EditEmployee);
             Controls.Add(button2);
@@ -277,7 +278,7 @@
         private Button button1;
         private Button button2;
         private Button EditEmployee;
-        private TextBox password;
+        private TextBox employeepassword;
         private Label label6;
     }
 }

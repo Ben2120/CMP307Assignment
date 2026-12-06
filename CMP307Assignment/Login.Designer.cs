@@ -133,6 +133,7 @@
             loginbutton.TabIndex = 53;
             loginbutton.Text = "Login";
             loginbutton.UseVisualStyleBackColor = true;
+            loginbutton.Click += loginbutton_Click;
             // 
             // Login
             // 

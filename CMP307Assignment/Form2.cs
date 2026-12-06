@@ -36,6 +36,7 @@ namespace CMP307Assignment
         }
 
         //this allows for employee data to be inserted and saved in the database
+        //Included is also the necessary statements for implementing a password hasher which ensures the password which is inputted by the user gets hashed before stored into the database.
         private void button1_Click(object sender, EventArgs e)
         {
             string connectionString = @"Server = tolmount.abertay.ac.uk; Database = mssql2403393; User Id = mssql2403393; Password = gKL5hCw3Gs; Encrypt = True; TrustServerCertificate = True;";
@@ -52,7 +53,33 @@ namespace CMP307Assignment
                 MessageBox.Show("Connection to database has failed - " + ex.Message);
             }
 
-            string query = @"INSERT INTO ATS.EMPLOYEES (EmployeeID, FirstName, LastName, Email, DepartmentID) OUTPUT INSERTED.EmployeeID VALUES (@EmployeeID, @FirstName, @LastName, @Email, @DepartmentID)";
+            string password = employeepassword.Text;
+
+            //Ensures the password text box has been filled and not left blank by the user.
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Please ensure you have entered a password.");
+                return;
+            }
+
+            //Ensures password is longer than 8 characters 
+            if (password.Length < 8)
+            {
+                MessageBox.Show("Please ensure you have entered a password which is at least 8 characters long.");
+                return;
+            }
+
+            //Ensures password is not too long
+            if (System.Text.Encoding.UTF8.GetByteCount(password) > 72)
+            {
+                MessageBox.Show("Please ensure you have inputted a shorter password.");
+                return;
+            }
+
+            string hashedpassword = BCrypt.Net.BCrypt.HashPassword(password, 12);
+
+            //This is the insert string which ensures the appropriate values get inserted into the correct fields within the table.
+            string query = @"INSERT INTO ATS.EMPLOYEES (EmployeeID, FirstName, LastName, Email, DepartmentID, HashedPassword) OUTPUT INSERTED.EmployeeID VALUES (@EmployeeID, @FirstName, @LastName, @Email, @DepartmentID, @PasswordHash)";
 
             try
             {
@@ -66,6 +93,7 @@ namespace CMP307Assignment
                         command.Parameters.AddWithValue("@LastName", lastname.Text);
                         command.Parameters.AddWithValue("@Email", email.Text);
                         command.Parameters.Add("@DepartmentID", SqlDbType.Int).Value = Convert.ToInt32(Departmentsbox.SelectedValue);
+                        command.Parameters.Add("@PasswordHash", SqlDbType.VarChar, 255).Value = hashedpassword;
 
                         connection.Open();
 
@@ -78,6 +106,8 @@ namespace CMP307Assignment
                             MessageBox.Show("Please select a department in the box.");
                             return;
                         }
+
+                        employeepassword.Clear();
 
                     }
                 }

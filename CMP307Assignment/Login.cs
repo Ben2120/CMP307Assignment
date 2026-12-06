@@ -26,5 +26,10 @@ namespace CMP307Assignment
         {
             this.Close();
         }
+
+        private void loginbutton_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
