@@ -35,7 +35,7 @@
             label1 = new Label();
             emailaddress = new TextBox();
             label2 = new Label();
-            password = new TextBox();
+            userpassword = new TextBox();
             homebtn = new Button();
             loginbutton = new Button();
             panel1.SuspendLayout();
@@ -104,12 +104,12 @@
             label2.TabIndex = 28;
             label2.Text = "Password";
             // 
-            // password
+            // userpassword
             // 
-            password.Location = new Point(515, 217);
-            password.Name = "password";
-            password.Size = new Size(258, 23);
-            password.TabIndex = 29;
+            userpassword.Location = new Point(515, 217);
+            userpassword.Name = "userpassword";
+            userpassword.Size = new Size(258, 23);
+            userpassword.TabIndex = 29;
             // 
             // homebtn
             // 
@@ -142,7 +142,7 @@
             ClientSize = new Size(1145, 652);
             Controls.Add(homebtn);
             Controls.Add(loginbutton);
-            Controls.Add(password);
+            Controls.Add(userpassword);
             Controls.Add(label2);
             Controls.Add(emailaddress);
             Controls.Add(label1);
@@ -165,7 +165,7 @@
         private Label label1;
         private TextBox emailaddress;
         private Label label2;
-        private TextBox password;
+        private TextBox userpassword;
         private Button homebtn;
         private Button loginbutton;
     }
