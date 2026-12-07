@@ -124,7 +124,31 @@ namespace CMP307Assignment
                 return;
             }
 
-            string query = @"UPDATE ATS.EMPLOYEES SET FirstName = @FirstName, LastName = @LastName, Email = @Email, DepartmentID = @DepartmentID WHERE EmployeeID = @EmployeeID";
+            string password = userpassword.Text;
+
+            string hashedpassword = null;
+
+            //This is needed to ensure the password only changes if a new password has been entered.
+            if (!string.IsNullOrWhiteSpace(password))
+
+            {
+                if (string.IsNullOrWhiteSpace(password) || password.Length <12)
+                {
+                    MessageBox.Show("Please ensure the password contains at least 12 characters or left blank to ensure no password change occurs.");
+                    return;
+                }
+
+                if (Encoding.UTF8.GetByteCount(password) > 72)
+                {
+                    MessageBox.Show("Please make sure you have entered a shorter password to be saved.");
+                    return;
+                }
+
+                hashedpassword = BCrypt.Net.BCrypt.HashPassword(password, 12);
+            }
+
+            //This has been changed from former versions to ensure that if a password has not been changed, then the existing password hash which is stored in the database is not altered.
+            string query = @"UPDATE ATS.EMPLOYEES SET FirstName = @FirstName, LastName = @LastName, Email = @Email, DepartmentID = @DepartmentID, HashedPassword = COALESCE(@HashedPassword, HashedPassword) WHERE EmployeeID = @EmployeeID";
 
             try
 
@@ -146,6 +170,8 @@ namespace CMP307Assignment
                         command.Parameters.Add("@DepartmentID", SqlDbType.Int).Value = Convert.ToInt32(Departmentsbox.SelectedValue);
 
                         command.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = selectedEmployeeID;
+
+                        command.Parameters.Add("@HashedPassword", SqlDbType.VarChar, 255).Value = (object)hashedpassword ?? DBNull.Value;
 
                         int rowsaffected = command.ExecuteNonQuery();
 
