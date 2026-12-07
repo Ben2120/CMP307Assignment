@@ -110,6 +110,7 @@
             userpassword.Name = "userpassword";
             userpassword.Size = new Size(258, 23);
             userpassword.TabIndex = 29;
+            userpassword.UseSystemPasswordChar = true;
             // 
             // homebtn
             // 
