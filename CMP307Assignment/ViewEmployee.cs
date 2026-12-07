@@ -63,6 +63,11 @@ namespace CMP307Assignment
                                 {
                                     string columnName = reader.GetName(i);
 
+                                    if (columnName.Equals("HashedPassword", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        continue;
+                                    }
+
                                     string value = reader.IsDBNull(i) ? "Not provided" : reader.GetValue(i).ToString();
 
                                     EmployeeInfo.Items.Add(
