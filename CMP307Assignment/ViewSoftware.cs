@@ -32,12 +32,14 @@ namespace CMP307Assignment
             this.Close();
         }
 
-        //this is for searching for the software
+        //this is for searching for the software to ensure the correct software is being displayed in the information box. 
+        //The choice to display the data in the information box was to ensure if multiple software assets have the same operating name, the user can choose which asset they want to delete or edit. 
         private void searchsoftware_Click(object sender, EventArgs e)
         {
             SoftwareInfo.Items.Clear();
             selectedSoftwareID = null;
 
+            //Creation of a variable to search for the correct OS name from the interface text box. 
             string searchingOS = OSname.Text.Trim();
 
             if (string.IsNullOrEmpty(searchingOS))
@@ -55,6 +57,7 @@ namespace CMP307Assignment
                 {
                     connection.Open();
 
+                    //This lets the user search by operating system name. 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.Add("@OSName", SqlDbType.NVarChar, 200).Value = "%" + searchingOS + "%";
@@ -122,6 +125,7 @@ namespace CMP307Assignment
                 return;
             }
 
+            //This is where the form is created and the data relating to the searched software identification number is passed.
             EditSoftware editingSoftware = new EditSoftware(selectedSoftwareID.Value);
 
             editingSoftware.ShowDialog();

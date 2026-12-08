@@ -15,6 +15,7 @@ namespace CMP307Assignment
     public partial class Login : Form
     {
 
+        //Ensuring the connection between the software and the database is secure.
         string connectionString = @"Server = tolmount.abertay.ac.uk; Database = mssql2403393; User Id = mssql2403393; Password = gKL5hCw3Gs; Encrypt = True; TrustServerCertificate = True;";
 
         public Login()
@@ -27,11 +28,15 @@ namespace CMP307Assignment
 
         }
 
+
+        //exit button
         private void homebtn_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
+        //This is the function where the user enters their email address and password.
+        //It ensures that error handling is at a high standard and does not allow access to the system unless the user is correctly authenticated. 
         private void loginbutton_Click(object sender, EventArgs e)
         {
             string email = emailaddress.Text.Trim();
@@ -103,6 +108,7 @@ namespace CMP307Assignment
 
                 this.Close();
             }
+
             catch (SqlException)
             {
                 MessageBox.Show(

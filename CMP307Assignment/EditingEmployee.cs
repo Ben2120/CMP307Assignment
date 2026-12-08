@@ -15,7 +15,7 @@ using System.DirectoryServices.ActiveDirectory;
 namespace CMP307Assignment
 {
     public partial class EditingEmployee : Form
-    { //ensuring link between software and database is connected
+    {   //ensuring link between software and database is secure
         string connectionString = @"Server = tolmount.abertay.ac.uk; Database = mssql2403393; User Id = mssql2403393; Password = gKL5hCw3Gs; Encrypt = True; TrustServerCertificate = True;";
         private readonly int selectedEmployeeID;
 

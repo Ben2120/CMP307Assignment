@@ -49,6 +49,8 @@ namespace CMP307Assignment
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
+                            
+                            //This ensures that the data from the database gets inserted into the correct text boxes for the user to see. 
                             if (reader.Read())
                             {
                                 softwareID.Text = reader["SoftwareID"].ToString();
@@ -66,6 +68,8 @@ namespace CMP307Assignment
 
                                 softwareID.ReadOnly = true;
                             }
+
+                            //If the data cannot be accessed, an error message is displayed.
                             else
                             {
                                 MessageBox.Show("The software data which was searched for could not be found.");
@@ -117,6 +121,7 @@ namespace CMP307Assignment
 
                     connection.Open();
 
+                    //This is the part where data is added to the correct fields in the database from the text boxes in the interface.
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.Add("@SoftwareID", SqlDbType.Int).Value = selectedSoftwareID;
@@ -125,21 +130,27 @@ namespace CMP307Assignment
                         command.Parameters.Add("@OSManufacturer", SqlDbType.NVarChar, 200).Value = OperatingSystemManufacturer.Text.Trim();
                         command.Parameters.Add("@DateAdded", SqlDbType.Date).Value = dateadded.Value.Date;
 
+                        //This sets up a variable to calculate if any changes have been made.
                         int rowsaffected = command.ExecuteNonQuery();
 
+                        //If any changes have been made then a message box ensures the user is aware of the changes being saved.
                         if (rowsaffected > 0)
                         {
                             MessageBox.Show("The software asset data has been updated correctly.");
 
                             this.Close();
                         }
+
+                        //If no data is updated then a message displays.
                         else
                         {
-                            MessageBox.Show("The software asset data could not be updated due to an error.");
+                            MessageBox.Show("The software asset data was not updated.");
                         }
                     }
                 }
             }
+
+            //If there is a database or a connection error this message will display.
             catch (SqlException ex)
             {
                 MessageBox.Show("There was a database error - " + ex.Message);
