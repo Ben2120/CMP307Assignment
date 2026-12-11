@@ -214,6 +214,18 @@ namespace CMP307Assignment
                     "There was a database error - " + ex.Message);
             }
         }
+
+        private void Vulnerabilitychecker_Click(object sender, EventArgs e)
+        {
+            VulnerabilityChecker vulnerabilitycheckerform = new VulnerabilityChecker();
+            vulnerabilitycheckerform.ShowDialog();
+        }
+
+        private void linkingtosoftware_Click(object sender, EventArgs e)
+        {
+            SoftwareLinking softwarelinkingform = new SoftwareLinking();
+            softwarelinkingform.ShowDialog();
+        }
     }
 }
 

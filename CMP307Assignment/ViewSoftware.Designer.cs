@@ -39,6 +39,8 @@
             searchsoftware = new Button();
             OSname = new TextBox();
             label1 = new Label();
+            Vulnerabilitychecker = new Button();
+            linkingtosoftware = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -108,7 +110,7 @@
             editsoftware.Location = new Point(12, 499);
             editsoftware.Name = "editsoftware";
             editsoftware.Padding = new Padding(10);
-            editsoftware.Size = new Size(162, 99);
+            editsoftware.Size = new Size(211, 99);
             editsoftware.TabIndex = 27;
             editsoftware.Text = "Edit";
             editsoftware.UseVisualStyleBackColor = true;
@@ -153,11 +155,37 @@
             label1.TabIndex = 23;
             label1.Text = "Please Enter Operating System Name ";
             // 
+            // Vulnerabilitychecker
+            // 
+            Vulnerabilitychecker.Font = new Font("Sitka Display", 15.7499981F, FontStyle.Bold);
+            Vulnerabilitychecker.Location = new Point(265, 499);
+            Vulnerabilitychecker.Name = "Vulnerabilitychecker";
+            Vulnerabilitychecker.Padding = new Padding(10);
+            Vulnerabilitychecker.Size = new Size(223, 99);
+            Vulnerabilitychecker.TabIndex = 30;
+            Vulnerabilitychecker.Text = "OS Vulnerability Checker ";
+            Vulnerabilitychecker.UseVisualStyleBackColor = true;
+            Vulnerabilitychecker.Click += Vulnerabilitychecker_Click;
+            // 
+            // linkingtosoftware
+            // 
+            linkingtosoftware.Font = new Font("Sitka Display", 15.7499981F, FontStyle.Bold);
+            linkingtosoftware.Location = new Point(530, 499);
+            linkingtosoftware.Name = "linkingtosoftware";
+            linkingtosoftware.Padding = new Padding(10);
+            linkingtosoftware.Size = new Size(223, 99);
+            linkingtosoftware.TabIndex = 31;
+            linkingtosoftware.Text = "Edit/Manage Link to Hardware";
+            linkingtosoftware.UseVisualStyleBackColor = true;
+            linkingtosoftware.Click += linkingtosoftware_Click;
+            // 
             // ViewSoftware
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1134, 610);
+            Controls.Add(linkingtosoftware);
+            Controls.Add(Vulnerabilitychecker);
             Controls.Add(Exit);
             Controls.Add(DeleteSoftware);
             Controls.Add(editsoftware);
@@ -187,5 +215,7 @@
         private Button searchsoftware;
         private TextBox OSname;
         private Label label1;
+        private Button Vulnerabilitychecker;
+        private Button linkingtosoftware;
     }
 }
