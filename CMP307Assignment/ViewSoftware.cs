@@ -3,13 +3,15 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics.Eventing.Reader;
+using System.DirectoryServices.ActiveDirectory;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
-using System.Linq.Expressions;
 
 namespace CMP307Assignment
 {
@@ -217,14 +219,35 @@ namespace CMP307Assignment
 
         private void Vulnerabilitychecker_Click(object sender, EventArgs e)
         {
-            VulnerabilityChecker vulnerabilitycheckerform = new VulnerabilityChecker();
-            vulnerabilitycheckerform.ShowDialog();
+            if (selectedSoftwareID.HasValue)
+            {
+                VulnerabilityChecker vulnerabilitycheckerform = new VulnerabilityChecker(selectedSoftwareID.Value);
+                vulnerabilitycheckerform.ShowDialog();
+            }
+
+            else
+
+            {
+                MessageBox.Show("To view the vulnerability checker you must select a software asset you would like to check.");
+            }
+
         }
 
+        //This ensures the user can link the searched asset to any hardware asset.
         private void linkingtosoftware_Click(object sender, EventArgs e)
         {
-            SoftwareLinking softwarelinkingform = new SoftwareLinking();
-            softwarelinkingform.ShowDialog();
+            if (selectedSoftwareID.HasValue)
+            {
+                SoftwareLinking linking = new SoftwareLinking(selectedSoftwareID.Value);
+
+                linking.ShowDialog();
+            }
+
+            else
+            
+            {
+                MessageBox.Show("To create or delete links between assets, you must first select an asset.");
+            }
         }
     }
 }
