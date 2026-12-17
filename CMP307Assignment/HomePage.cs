@@ -5,6 +5,7 @@ namespace CMP307Assignment
         public HomePage()
         {
             InitializeComponent();
+            Ensuringuserpermissions();
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -56,6 +57,37 @@ namespace CMP307Assignment
         {
             Login loginform = new Login();
             loginform.ShowDialog();
+        }
+
+        private void Ensuringuserpermissions()
+        {
+            // Employee management permissions
+            Employee.Enabled = Currentusersession.Checkforadmin;
+
+            // Hardware management permissions
+            addasset.Enabled = Currentusersession.Checkforadmin;
+
+            // Software management permissions
+            addingSoftwarebutton.Enabled = Currentusersession.Checkforadmin;
+
+            // All authenticated employees can search for assets
+            editassetsbutton.Enabled = Currentusersession.IsLoggedIn;
+            editsoftwarebutton.Enabled = Currentusersession.IsLoggedIn;
+        }
+
+        private void panel5_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void logout_Click(object sender, EventArgs e)
+        {
+            Currentusersession.Logout();
+
+            MessageBox.Show("You have been successfully logged out.");
+
+            Login login = new Login();
+            login.Show();
         }
     }
 }

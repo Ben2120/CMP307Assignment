@@ -39,23 +39,31 @@ namespace CMP307Assignment
         //It ensures that error handling is at a high standard and does not allow access to the system unless the user is correctly authenticated. 
         private void loginbutton_Click(object sender, EventArgs e)
         {
+          
             string email = emailaddress.Text.Trim();
-            String password = userpassword.Text;
-            
+            string password = userpassword.Text;
+
+            //Makes sure that all the fields have been entered.
             if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show("Please ensure you have entered an email address and password.");
                 return;
             }
 
-            if (System.Text.Encoding.UTF8.GetByteCount(password) > 72)
+            if (email.Length > 255 || System.Text.Encoding.UTF8.GetByteCount(password) > 72)
             {
-                MessageBox.Show("There has been an incorrect email or password inputted.");
+                MessageBox.Show("The email address or password is incorrect.");
+                userpassword.Clear();
                 return;
             }
 
-            //This gets the hashed password which has been stored in the database.
-            string query = @"SELECT HashedPassword FROM ATS.EMPLOYEES WHERE Email = @Email";
+            //This gets the employee details which correspond with the inputted email.
+            string query = @"SELECT e.EmployeeID, e.HashedPassword, d.DepartmentName FROM ATS.EMPLOYEES e INNER JOIN ATS.DEPARTMENTS d ON e.DepartmentID = d.DepartmentID WHERE e.Email = @Email";
+
+            //This makes sure the application has access to the employee's details, ready for authentication.
+            int employeeID;
+            string department;
+            string hashedpassword;
 
             try
             {
@@ -64,56 +72,78 @@ namespace CMP307Assignment
                     connection.Open();
 
                     using (SqlCommand command = new SqlCommand(query, connection))
-
                     {
                         command.Parameters.Add("@Email", SqlDbType.NVarChar, 255).Value = email;
 
-                        object userresult = command.ExecuteScalar();
-
-                        //This is where the check happens to ensure the employee account actually exists.
-                        if (userresult == null || userresult == DBNull.Value)
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            MessageBox.Show("The email address or password which you inputted is incorrect. Please try again.");
+                            //Ensures that the employee details are located in the database.
+                            if (!reader.Read() || reader["HashedPassword"] == DBNull.Value || reader["DepartmentName"] == DBNull.Value)
 
-                            userpassword.Clear();
-                            return;
-                        }
+                            {
+                                MessageBox.Show("The email address or password is incorrect.");
+                                userpassword.Clear();
+                                return;
+                            }
 
-                        string hashedpassword = userresult.ToString();
+                            //This reads the information which is in the database.
+                            employeeID = Convert.ToInt32(reader["EmployeeID"]);
 
-                        //Ensures the password matches the hash.
-                        bool correctpassword = BCrypt.Net.BCrypt.Verify(password, hashedpassword);
+                            department = reader["DepartmentName"].ToString().Trim();
 
-                        if (!correctpassword)
-                        {
-                            MessageBox.Show("There has been an incorrect email or password inputted.");
+                            hashedpassword = reader["HashedPassword"].ToString();
 
-                            userpassword.Clear();
-                            return;
+                            //This makes sure that the login does not commence if accounts share the same email.
+                            if (reader.Read())
+                            {
+                                MessageBox.Show("Unable to authenticate this account.");
+                                userpassword.Clear();
+                                return;
+                            }
                         }
                     }
                 }
 
-                //This ensures that access is only allowed after email and password authentication is complete.
+                //Ensures that the password which has been entered matches the hashed version on the database.
+                bool correctpassword = BCrypt.Net.BCrypt.Verify(password, hashedpassword);
+
+                if (!correctpassword)
+                {
+                    MessageBox.Show("The email address or password is not correct.");
+                    userpassword.Clear();
+                    return;
+                }
+
+                //Makes sure the employee's details are stored after the correct login.
+                Currentusersession.Login(employeeID, department);
+
                 MessageBox.Show("You are now logged in.");
 
                 userpassword.Clear();
 
                 this.Hide();
 
-                using (HomePage mainMenu = new HomePage())
+                try
                 {
-                    mainMenu.ShowDialog();
+                    using (HomePage mainMenu = new HomePage())
+                    {
+                        mainMenu.ShowDialog();
+                    }
                 }
 
-                this.Close();
+                finally
+                {
+                    //After the homepage is closed, the permissions get cleared to ensure no other user can access an IT employee's functionality.
+                    Currentusersession.Logout();
+                    this.Close();
+                }
             }
 
-            catch (SqlException)
-            {
-                MessageBox.Show(
-                    "There has been an error within the database, please try again.");
-            }
+                catch (SqlException)
+                {
+                    MessageBox.Show("There has been an error within the database, please try again.");
+                }
+
         }
     }
 }

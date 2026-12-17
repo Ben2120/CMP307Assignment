@@ -42,6 +42,7 @@
             login = new Button();
             label2 = new Label();
             label1 = new Label();
+            logout = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel5.SuspendLayout();
@@ -155,6 +156,7 @@
             // panel5
             // 
             panel5.BackColor = Color.SteelBlue;
+            panel5.Controls.Add(logout);
             panel5.Controls.Add(login);
             panel5.Controls.Add(label2);
             panel5.Controls.Add(label1);
@@ -167,6 +169,7 @@
             panel5.Name = "panel5";
             panel5.Size = new Size(1084, 586);
             panel5.TabIndex = 8;
+            panel5.Paint += panel5_Paint;
             // 
             // login
             // 
@@ -201,6 +204,18 @@
             label1.Size = new Size(668, 31);
             label1.TabIndex = 9;
             label1.Text = "Welcome to the Asset Tracking System for ScottishGlen.";
+            // 
+            // logout
+            // 
+            logout.Font = new Font("Georgia", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            logout.Location = new Point(223, 198);
+            logout.Name = "logout";
+            logout.Padding = new Padding(10);
+            logout.Size = new Size(178, 98);
+            logout.TabIndex = 12;
+            logout.Text = "Logout";
+            logout.UseVisualStyleBackColor = true;
+            logout.Click += logout_Click;
             // 
             // HomePage
             // 
@@ -237,5 +252,6 @@
         private Button login;
         private Label label2;
         private Label label1;
+        private Button logout;
     }
 }

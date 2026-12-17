@@ -22,6 +22,9 @@ namespace CMP307Assignment
         public View_Asset()
         {
             InitializeComponent();
+
+            editasset.Enabled = Currentusersession.Checkforadmin;
+            DeleteAsset.Enabled = Currentusersession.Checkforadmin;
         }
 
         private void Exit_Click(object sender, EventArgs e)
@@ -38,6 +41,13 @@ namespace CMP307Assignment
         private void searchassetbutton(object sender, EventArgs e)
         {
             AssetInfo.Items.Clear();
+            selectedAssetID = null;
+
+            if (!Currentusersession.IsLoggedIn)
+            {
+                MessageBox.Show("Please ensure you have logged in before searching for an asset.");
+                return;
+            }
 
             string searchingasset = assetName.Text.Trim();
 
@@ -49,11 +59,16 @@ namespace CMP307Assignment
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
-                string query = @"SELECT * FROM ATS.ASSETS WHERE LTRIM(RTRIM(SystemName)) LIKE '%' + @SystemName + '%'";
+                //This is imperative as it checks whether the user is an admin or not and sets out the permissions from there.
+                string query = @"SELECT * FROM ATS.ASSETS WHERE LTRIM(RTRIM(SystemName)) LIKE '%' + @SystemName + '%' AND (@Checkedforadmin = 1 OR EmployeeID = @EmployeeID)";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.Add("@SystemName", SqlDbType.NVarChar).Value = searchingasset;
+
+                    command.Parameters.Add("@Checkedforadmin", SqlDbType.Bit).Value = Currentusersession.Checkforadmin;
+
+                    command.Parameters.Add("@EmployeeID", SqlDbType.Int).Value = Currentusersession.EmployeeID.Value;
 
                     connection.Open();
 
@@ -82,6 +97,16 @@ namespace CMP307Assignment
         //if the user intends to edit the asset this will show the edit asset form.
         private void editasset_Click(object sender, EventArgs e)
         {
+            //This means that only the authorised users can edit the assets. 
+            if (!Currentusersession.Checkforadmin)
+            {
+                MessageBox.Show("You do not have the correct permissions to edit any assets", "Permission has been denied.",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
             if (selectedAssetID == null)
                 
             {
@@ -96,9 +121,19 @@ namespace CMP307Assignment
         //this ensures an asset has been searched for and then commences the deletion if it is a valid asset in the database
         private void DeleteAsset_Click(object sender, EventArgs e)
         {
-            if (assetName == null)
+            //This ensures that only authorised employees can delete assets.
+            if (!Currentusersession.Checkforadmin)
             {
-                MessageBox.Show("Please make sure you have searched for an asset.");
+                MessageBox.Show("You do not have the correct permission to delete assets.", "Permissions have been Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            if (selectedAssetID == null)
+            {
+                MessageBox.Show("Please make sure you have selected an asset you would want deleted.");
                 return;
             }
 
