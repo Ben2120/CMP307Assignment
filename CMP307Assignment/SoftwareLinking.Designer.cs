@@ -41,13 +41,13 @@
             softwareID = new TextBox();
             label2 = new Label();
             label5 = new Label();
-            comboBox1 = new ComboBox();
+            hardwareassetsbox = new ComboBox();
             dateadded = new DateTimePicker();
             label6 = new Label();
             label7 = new Label();
-            listBox1 = new ListBox();
+            linkedassetsbox = new ListBox();
             Savelink = new Button();
-            deletinglink = new Button();
+            deletelink = new Button();
             homebutton = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel1.SuspendLayout();
@@ -93,6 +93,7 @@
             // 
             OperatingSystemManufacturer.Location = new Point(12, 443);
             OperatingSystemManufacturer.Name = "OperatingSystemManufacturer";
+            OperatingSystemManufacturer.ReadOnly = true;
             OperatingSystemManufacturer.Size = new Size(258, 23);
             OperatingSystemManufacturer.TabIndex = 77;
             // 
@@ -110,6 +111,7 @@
             // 
             OperatingSystemVersion.Location = new Point(12, 356);
             OperatingSystemVersion.Name = "OperatingSystemVersion";
+            OperatingSystemVersion.ReadOnly = true;
             OperatingSystemVersion.Size = new Size(258, 23);
             OperatingSystemVersion.TabIndex = 75;
             // 
@@ -127,6 +129,7 @@
             // 
             OperatingSystemName.Location = new Point(12, 267);
             OperatingSystemName.Name = "OperatingSystemName";
+            OperatingSystemName.ReadOnly = true;
             OperatingSystemName.Size = new Size(258, 23);
             OperatingSystemName.TabIndex = 73;
             // 
@@ -168,13 +171,13 @@
             label5.TabIndex = 78;
             label5.Text = "Select Hardware Asset";
             // 
-            // comboBox1
+            // hardwareassetsbox
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(358, 189);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(526, 23);
-            comboBox1.TabIndex = 79;
+            hardwareassetsbox.FormattingEnabled = true;
+            hardwareassetsbox.Location = new Point(358, 189);
+            hardwareassetsbox.Name = "hardwareassetsbox";
+            hardwareassetsbox.Size = new Size(526, 23);
+            hardwareassetsbox.TabIndex = 79;
             // 
             // dateadded
             // 
@@ -203,14 +206,14 @@
             label7.TabIndex = 82;
             label7.Text = "Currently Linked Assets";
             // 
-            // listBox1
+            // linkedassetsbox
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(358, 344);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(740, 184);
-            listBox1.TabIndex = 83;
+            linkedassetsbox.FormattingEnabled = true;
+            linkedassetsbox.ItemHeight = 15;
+            linkedassetsbox.Location = new Point(358, 344);
+            linkedassetsbox.Name = "linkedassetsbox";
+            linkedassetsbox.Size = new Size(740, 184);
+            linkedassetsbox.TabIndex = 83;
             // 
             // Savelink
             // 
@@ -222,17 +225,19 @@
             Savelink.TabIndex = 84;
             Savelink.Text = "Save Current Link";
             Savelink.UseVisualStyleBackColor = true;
+            Savelink.Click += Savelink_Click;
             // 
-            // deletinglink
+            // deletelink
             // 
-            deletinglink.Font = new Font("Sitka Display", 15.7499981F, FontStyle.Bold);
-            deletinglink.Location = new Point(450, 592);
-            deletinglink.Name = "deletinglink";
-            deletinglink.Padding = new Padding(10);
-            deletinglink.Size = new Size(284, 99);
-            deletinglink.TabIndex = 85;
-            deletinglink.Text = "Deleting Selected Link";
-            deletinglink.UseVisualStyleBackColor = true;
+            deletelink.Font = new Font("Sitka Display", 15.7499981F, FontStyle.Bold);
+            deletelink.Location = new Point(450, 592);
+            deletelink.Name = "deletelink";
+            deletelink.Padding = new Padding(10);
+            deletelink.Size = new Size(284, 99);
+            deletelink.TabIndex = 85;
+            deletelink.Text = "Delete Selected Link";
+            deletelink.UseVisualStyleBackColor = true;
+            deletelink.Click += deletelink_Click;
             // 
             // homebutton
             // 
@@ -252,13 +257,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1180, 730);
             Controls.Add(homebutton);
-            Controls.Add(deletinglink);
+            Controls.Add(deletelink);
             Controls.Add(Savelink);
-            Controls.Add(listBox1);
+            Controls.Add(linkedassetsbox);
             Controls.Add(label7);
             Controls.Add(dateadded);
             Controls.Add(label6);
-            Controls.Add(comboBox1);
+            Controls.Add(hardwareassetsbox);
             Controls.Add(label5);
             Controls.Add(OperatingSystemManufacturer);
             Controls.Add(label4);
@@ -292,13 +297,13 @@
         private TextBox softwareID;
         private Label label2;
         private Label label5;
-        private ComboBox comboBox1;
+        private ComboBox hardwareassetsbox;
         private DateTimePicker dateadded;
         private Label label6;
         private Label label7;
-        private ListBox listBox1;
+        private ListBox linkedassetsbox;
         private Button Savelink;
-        private Button deletinglink;
+        private Button deletelink;
         private Button homebutton;
     }
 }
