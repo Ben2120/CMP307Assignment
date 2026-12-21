@@ -22,16 +22,56 @@ namespace CMP307Assignment
     //This class is where the software asset vulnerability checker is functional. 
     internal class Checkerclass
     {
+        
         private static readonly HttpClient client = new HttpClient();
 
-        private static string URL = @"https://services.nvd.nist.gov/rest/json/cves/2.0?cpeName=cpe:2.3:o:microsoft:windows_10:1607&cvssV3Severity=CRITICAL";
-
-        public static async Task<List<VulnResult>> GetVulnerabilitiesAsync()
+        public static async Task<List<VulnResult>> GetVulnerabilitiesAsync(string OSName, string OSVersion)
         {
+
+            string windowsRelease = "";
+
+            //This assigns the correct CPEName to each windows windows 11 software, this may need some adaption for software assets which run other types of software. 
+            //This particular approach was used to ensure the vulnerability checker was functional during testing. 
+            if (OSName.IndexOf("Windows 11", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                switch (OSVersion.Trim())
+                {
+                    case "10.0.22621":
+                        windowsRelease = "windows_11_22h2";
+                        break;
+
+                    case "10.0.22631":
+                        windowsRelease = "windows_11_23h2";
+                        break;
+
+                    case "10.0.26100":
+                        windowsRelease = "windows_11_24h2";
+                        break;
+
+                    case "10.0.26200":
+                        windowsRelease = "windows_11_25h2";
+                        break;
+
+                    case "10.0.26300":
+                        windowsRelease = "windows_11_25h2";
+                        break;
+                }
+            }
+
+            if (string.IsNullOrEmpty(windowsRelease))
+            {
+                throw new NotSupportedException("This selected operating system version is not supported in the vulnerability checker.");
+            }
+
+            //This sets the correct formats and listings from the above assignments which allows for multiple operating system versions to be compatible with the checker. 
+            string cpeName = "cpe:2.3:o:microsoft:" + windowsRelease + ":*:*:*:*:*:*:*:*";
+
+            string URL = "https://services.nvd.nist.gov/rest/json/cves/2.0?" + "virtualMatchString=" + Uri.EscapeDataString(cpeName);
 
             string response = await client.GetStringAsync(URL);
             var results = new List<VulnResult>();
 
+            //This is essential for reading the vulnerability information from the NIST Database and converting it to parameters which the software can read then display for the user to read efficiently.
             using (JsonDocument doc = JsonDocument.Parse(response))
 
             {
@@ -45,12 +85,14 @@ namespace CMP307Assignment
                     {
 
                         if (d.GetProperty("lang").GetString() == "en")
+
                         {
                             description = d.GetProperty("value").GetString();
                             break;
                         }
                     }
 
+                    //This sets the base for ensuring only high and critical vulnerabilities get listed on the interface 
                     string severity = "";
                     string score = "";
 
