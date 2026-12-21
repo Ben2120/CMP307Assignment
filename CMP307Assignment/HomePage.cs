@@ -4,6 +4,7 @@ namespace CMP307Assignment
     {
         public HomePage()
         {
+            //Running commands to ensure buttons work correctly and are only functional for users with the correct authorisation.
             InitializeComponent();
             Ensuringuserpermissions();
         }
@@ -61,16 +62,12 @@ namespace CMP307Assignment
 
         private void Ensuringuserpermissions()
         {
-            // Employee management permissions
+            //This ensures that only admins can access employee, hardware and software management permissions
             Employee.Enabled = Currentusersession.Checkforadmin;
-
-            // Hardware management permissions
             addasset.Enabled = Currentusersession.Checkforadmin;
-
-            // Software management permissions
             addingSoftwarebutton.Enabled = Currentusersession.Checkforadmin;
 
-            // All authenticated employees can search for assets
+            //This ensures that all authenticated employees can search for assets
             editassetsbutton.Enabled = Currentusersession.IsLoggedIn;
             editsoftwarebutton.Enabled = Currentusersession.IsLoggedIn;
         }
@@ -82,6 +79,7 @@ namespace CMP307Assignment
 
         private void logout_Click(object sender, EventArgs e)
         {
+            //Correctly functional logout button
             Currentusersession.Logout();
 
             MessageBox.Show("You have been successfully logged out.");

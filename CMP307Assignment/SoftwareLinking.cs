@@ -187,6 +187,7 @@ namespace CMP307Assignment
 
             string query = @"INSERT INTO ATS.ASSETSOFTWARE (AssetID, SoftwareID, DateLinked) VALUES (@AssetID, @SoftwareID, @DateLinked)";
 
+            //This ensures that the 2 asset ID can be added to the ASSETSOFTWARE table along with a date for the link creation for the links to be functional and display the correct information needed by the client. 
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
